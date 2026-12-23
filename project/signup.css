@@ -1,0 +1,117 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.hey {
+    font-weight: bold;
+}
+
+.p1 {
+    margin-top: 20px;
+    color: grey;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+.p2 {
+    margin-top: 10px;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+
+.username {
+    padding: 10px 125px 10px 15px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 15px;
+    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.15);
+}
+
+.email {
+    padding: 10px 125px 10px 15px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 15px;
+    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.15);
+}
+
+.p3 {
+    margin-top: 10px;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.password {
+    padding: 10px 125px 10px 15px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.15);
+    margin-bottom: 30px;
+}
+
+.check {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.forgot {
+    font-size: 13px;
+    text-decoration: none;
+    color: purple
+}
+
+.remmember-forgot {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.sign-in {
+    display: block;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    padding: 10px 135px;
+    border-radius: 8px;
+    border: none;
+    background-color: blueviolet;
+    color: white;
+}
+
+.sign-g {
+    margin-bottom: 30px;
+    padding: 10px 89px;
+    border-radius: 8px;
+    border: none;
+    background-color: white;
+    color: black;
+    box-shadow: 0px 0px 1.5px 1px rgba(0, 0, 0, 0.15);
+
+}
+
+.p4 {
+    font-size: 13px;
+    display: flex;
+    justify-content: center;
+}
+
+.hi {
+    text-decoration: none;
+    color: blueviolet;
+    margin-left: 5px;
+}
+
+.fa-brands.fa-google {
+    margin-right: 3px;
+}

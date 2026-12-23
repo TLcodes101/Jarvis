@@ -1,37 +1,32 @@
 <!DOCTYPE html>
-<html>
 
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="sign.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="sign.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="login.js" defer></script>
+    <title>Sign in</title>
 </head>
 
 <body>
     <div class="container">
         <form class="c1">
             <div class="head">
-                <h1 class="hey">
-                    Welcome back
-                </h1>
-                <p class="p1">
-                    Welcome back! enter your details
-                </p>
+                <h1 class="hey">Welcome back</h1>
+                <p class="p1">Welcome back! Enter your details.</p>
             </div>
 
             <div class="body">
-
                 <div class="email-part">
-                    <p class="p2">
-                        Email
-                    </p>
-                    <input class="email" placeholder="Enter your email">
+                    <p class="p2"><label for="email">Email</label></p>
+                    <input class="email" id="email" type="email" placeholder="Enter your email" autocomplete="email" required>
                 </div>
 
                 <div class="password-part">
-                    <p class="p3">
-                        Password
-                    </p>
-                    <input class="password" placeholder="Enter your password">
+                    <p class="p3"><label for="password">Password</label></p>
+                    <input class="password" id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
                 </div>
 
                 <div class="remmember-forgot">
@@ -39,28 +34,18 @@
                         <input class="remmember" type="checkbox">
                         Remember for 30 days
                     </label>
-
-                    <a class="forgot" href="#">
-                        Forgot Password
-                    </a>
+                    <a class="forgot" href="#">Forgot Password</a>
                 </div>
-
             </div>
 
             <div class="buttons">
-                <button class="sign-in">
-                    Sign in
+                <button type="submit" class="sign-in">Sign in</button>
+                <button type="button" class="sign-g">
+                    <i class="fa-brands fa-google" aria-hidden="true"></i> Sign in with Google
                 </button>
-
-                <button class="sign-g">
-                    <i class="fa-brands fa-google"></i> Sign in with Google
-                </button>
-
+                <p id="error" role="alert"></p>
             </div>
         </form>
-
-
     </div>
 </body>
-
 </html>

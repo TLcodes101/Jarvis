@@ -1,2 +1,1 @@
-# Jarvis
-Jarvis - Ai Automator
+Simple Authentication Page

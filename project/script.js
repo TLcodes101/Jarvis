@@ -1,42 +1,8 @@
-document.querySelector(".sign_up").addEventListener("click", () => {
-    window.location.href = "signup.html";
-});
+const API_URL = "https://opulent-goggles-wr5g695574w429jr9-8000.app.github.dev";
 
-document.querySelector(".sign_in").addEventListener("click", () => {
-    window.location.href = "sign.html";
-});
-
-
-/*
-    BACKEND CONFIGURATION
-
-    Replace this URL with your actual FastAPI
-    Codespaces forwarded URL.
-
-    Example:
-    https://your-codespace-8000.app.github.dev
-*/
-
-const API_URL = "https://opulent-goggles-wr5g695574w429jr9-8000.app.github.dev/";
-
-
-/*
-    DISPLAY MESSAGES
-
-    Updates the interface with success or error messages.
-*/
-
-function showMessage(element, message, type) {
-    element.textContent = message;
-    element.className = `message ${type}`;
-}
-
-
-/*
-    LOGIN
-
-    Sends the user's email and password to FastAPI.
-*/
+// ===================================
+// LOGIN
+// ===================================
 
 const loginForm = document.getElementById("login-form");
 
@@ -46,60 +12,45 @@ if (loginForm) {
 
         event.preventDefault();
 
-        const email = document.getElementById("login-email").value.trim();
+        const email = document.getElementById("login-email").value;
         const password = document.getElementById("login-password").value;
-
         const message = document.getElementById("login-message");
-        const button = document.getElementById("login-button");
 
-        button.disabled = true;
-        button.textContent = "Signing in...";
+        message.textContent = "Logging in...";
 
         try {
 
             const response = await fetch(`${API_URL}/login`, {
-
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
                     email: email,
                     password: password
                 })
-
             });
 
             const data = await response.json();
 
-            if (!response.ok) {
-                throw new Error(
-                    data.detail || "Login failed."
-                );
-            }
+            if (response.ok) {
 
-            showMessage(
-                message,
-                data.message || data.Message || "Login successful!",
-                "success"
-            );
+                sessionStorage.setItem(
+                    "welcomeMessage",
+                    data.Message
+                );
+
+                window.location.href = "dashboard.html";
+
+            } else {
+
+                message.textContent = data.detail;
+            }
 
         } catch (error) {
 
-            showMessage(
-                message,
-                error.message === "Failed to fetch"
-                    ? "Could not connect to the server. Check that the backend is running."
-                    : error.message,
-                "error"
-            );
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "Sign in";
+            console.error(error);
+            message.textContent = "Unable to connect to the server.";
 
         }
 
@@ -108,11 +59,9 @@ if (loginForm) {
 }
 
 
-/*
-    REGISTRATION
-
-    Sends username, email and password to FastAPI.
-*/
+// ===================================
+// REGISTRATION
+// ===================================
 
 const registerForm = document.getElementById("register-form");
 
@@ -122,64 +71,47 @@ if (registerForm) {
 
         event.preventDefault();
 
-        const username = document.getElementById("register-username").value.trim();
-        const email = document.getElementById("register-email").value.trim();
+        const username = document.getElementById("register-username").value;
+        const email = document.getElementById("register-email").value;
         const password = document.getElementById("register-password").value;
 
         const message = document.getElementById("register-message");
-        const button = document.getElementById("register-button");
 
-        button.disabled = true;
-        button.textContent = "Creating account...";
+        message.textContent = "Creating account...";
 
         try {
 
             const response = await fetch(`${API_URL}/register`, {
-
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
                     username: username,
                     email: email,
                     password: password
                 })
-
             });
 
             const data = await response.json();
 
-            if (!response.ok) {
-                throw new Error(
-                    data.detail || "Registration failed."
-                );
+            if (response.ok) {
+
+                message.textContent = data.message;
+                message.style.color = "green";
+
+            } else {
+
+                message.textContent = data.detail;
+                message.style.color = "red";
+
             }
-
-            showMessage(
-                message,
-                data.message || "Account created successfully!",
-                "success"
-            );
-
-            registerForm.reset();
 
         } catch (error) {
 
-            showMessage(
-                message,
-                error.message === "Failed to fetch"
-                    ? "Could not connect to the server. Check that the backend is running."
-                    : error.message,
-                "error"
-            );
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "Create account";
+            console.error(error);
+            message.textContent = "Unable to connect to the server.";
+            message.style.color = "red";
 
         }
 

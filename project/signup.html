@@ -1,66 +1,53 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="signup.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="signup.css">
+    <script src="script.js" defer></script>
 </head>
-
 <body>
-    <div class="container">
-        <form class="c1">
-            <div class="head">
-                <h1 class="hey">
-                    Welcome bro to the new website
-                </h1>
-                <p class="p1">
-                    Enter your details lil bro
-                </p>
-            </div>
 
-            <div class="body">
+    <form id="register-form">
 
-                <div class="username-part">
-                    <p class="p2">
-                        Username
-                    </p>
-                    <input class="username" placeholder="Enter Username">
-                </div>
+        <h1>Create Account</h1>
 
-                <div class="email-part">
-                    <p class="p2">
-                        Email
-                    </p>
-                    <input class="email" placeholder="Enter email">
-                </div>
+        <input
+            type="text"
+            id="register-username"
+            placeholder="Username"
+            required
+        >
 
-                <div class="password-part">
-                    <p class="p3">
-                        Password
-                    </p>
-                    <input class="password" placeholder="Create your password">
-                </div>
+        <input
+            type="email"
+            id="register-email"
+            placeholder="Email"
+            required
+        >
 
-                <div class="remmember-forgot">
-                    <label class="check">
-                        <input class="remmember" type="checkbox">
-                        Remember for 30 days
-                    </label>
+        <input
+            type="password"
+            id="register-password"
+            placeholder="Password"
+            minlength="8"
+            maxlength="50"
+            required
+        >
 
-                </div>
+        <button type="submit" id="register-button">
+            Register
+        </button>
 
-            </div>
+        <p id="register-message"></p>
 
-            <div class="buttons">
-                <button class="sign-in">
-                    Sign up
-                </button>
+        <p>
+            Already have an account?
+            <a href="sign.html">Login</a>
+        </p>
 
-            </div>
-        </form>
+    </form>
 
-
-    </div>
 </body>
-
 </html>

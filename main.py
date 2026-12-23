@@ -5,22 +5,25 @@ from database import get_connection, get_user_by_email
 import sqlite3
 from fastapi.middleware.cors import CORSMiddleware
 
+#Create a FastAPI app
+app = FastAPI()
 
 
+        
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "https://musical-goldfish-6vx96xg9vw4p34454-5500.app.github.dev/"
     ],
     allow_credentials=False,
-    allow_methods=["POST", "GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
 
-    
-#Create a FastAPI app
 
-app = FastAPI()
+    
+
+
 
 #Landing page endpoint with a welcome message
 

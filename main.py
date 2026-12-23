@@ -3,7 +3,19 @@ from fastapi import FastAPI, HTTPException
 from security import hash_password, verify
 from database import get_connection, get_user_by_email
 import sqlite3
+from fastapi.middleware.cors import CORSMiddleware
 
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://musical-goldfish-6vx96xg9vw4p34454-5500.app.github.dev/"
+    ],
+    allow_credentials=False,
+    allow_methods=["POST", "GET"],
+    allow_headers=["Content-Type"],
+)
 
     
 #Create a FastAPI app

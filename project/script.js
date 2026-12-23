@@ -1,3 +1,11 @@
+document.querySelector(".sign_up")?.addEventListener("click", () => {
+    window.location.href = "signup.html";
+});
+
+document.querySelector(".sign_in")?.addEventListener("click", () => {
+    window.location.href = "sign.html";
+});
+
 const API_URL = "https://opulent-goggles-wr5g695574w429jr9-8000.app.github.dev";
 
 // ===================================

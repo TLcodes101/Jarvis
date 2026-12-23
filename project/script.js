@@ -17,7 +17,11 @@ document.querySelector(".sign_in").addEventListener("click", () => {
     https://your-codespace-8000.app.github.dev
 */
 
+<<<<<<< HEAD
 const API_URL = "https://opulent-goggles-wr5g695574w429jr9-8000.app.github.dev/";
+=======
+const API_URL = "YOUR_BACKEND_URL";
+>>>>>>> 8a59bc0 (Add login and registration frontend)
 
 
 /*

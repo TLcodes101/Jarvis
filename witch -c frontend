@@ -1,0 +1,13 @@
+[33mcommit a9a20a13f9f5208eb502454fe4021db7eed71164[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: MichaelFernandes-dev <michaelfernandes4629@gmail.com>
+Date:   Wed Dec 23 13:19:11 2026 +0000
+
+    Add login and registration frontend
+
+A	project/project1.html
+A	project/script.js
+A	project/sign.css
+A	project/sign.html
+A	project/signup.css
+A	project/signup.html
+A	project/styles1.css

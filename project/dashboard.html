@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Welcome</title>
+    <link rel="stylesheet" href="styles1.css">
+</head>
+
+<body>
+
+    <main>
+        <h1>Welcome!</h1>
+
+        <p id="welcome-message">
+            You have successfully logged in.
+        </p>
+
+        <button id="logout-button">Log out</button>
+    </main>
+
+    <script>
+        const message = sessionStorage.getItem("welcomeMessage");
+
+        if (message) {
+            document.getElementById("welcome-message").textContent = message;
+        }
+
+        document.getElementById("logout-button").addEventListener("click", () => {
+            sessionStorage.removeItem("welcomeMessage");
+            window.location.href = "sign.html";
+        });
+    </script>
+
+</body>
+</html>

@@ -46,7 +46,7 @@ def register(register: UserRegister):
             INSERT INTO users(username, email, password) VALUES(?,?,?)
         """, (register.username, register.email, stored_hash))
         connection.commit()
-        return{"message": "User Registerd Successfully"}
+        return{"message": "User Registered Successfully"}
 
     except sqlite3.IntegrityError:
         raise HTTPException(

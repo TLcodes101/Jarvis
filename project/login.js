@@ -5,7 +5,7 @@ document.querySelector(".c1").addEventListener("submit", async (event) => {
     const password = document.querySelector(".password").value;
 
     try {
-        const response = await fetch("BACKEND_URL/login", {
+        const response = await fetch("/login", {
             method: "POST",
 
             headers: {
